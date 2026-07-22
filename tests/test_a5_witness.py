@@ -34,9 +34,10 @@ def test_central_generator_has_the_required_split_and_commutes() -> None:
     witness = explicit_witness()
     z4 = witness["z4"]
 
-    assert z4.charpoly().as_expr().factor() == (sp.Symbol("lambda") - 2) * (
-        sp.Symbol("lambda") - 1
-    ) ** 3
+    assert (
+        z4.charpoly().as_expr().factor()
+        == (sp.Symbol("lambda") - 2) * (sp.Symbol("lambda") - 1) ** 3
+    )
     assert witness["a4"] * z4 == z4 * witness["a4"]
     assert witness["b4"] * z4 == z4 * witness["b4"]
 
