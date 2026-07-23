@@ -1,14 +1,19 @@
-# Danciger Counterexample Search
+# A Negative Answer to DGK Question A.5
 
 The current result is an apparently new negative answer to Question A.5 of
-Danciger--Gueritaud--Kassel: the interior of the faithful naively
+Danciger--Guéritaud--Kassel: the interior of the faithful naively
 convex-cocompact locus in a projective representation variety need not consist
 of convex-cocompact representations.
 
 The construction uses a closed surface group times `Z` in `PGL(6,R)`, with a
-five-dimensional `Sym^4` Fuchsian block and one radial line.  The complete
-argument is in [docs/DGK_A5_COUNTEREXAMPLE.md](docs/DGK_A5_COUNTEREXAMPLE.md).
-Its finite algebraic fixture can be replayed exactly:
+five-dimensional `Sym^4` Fuchsian block and one radial line.
+
+- [Research note (PDF)](output/pdf/dgk-a5-counterexample.pdf)
+- [LaTeX source](paper/dgk-a5-counterexample.tex)
+- [Expanded proof and audit trail](docs/DGK_A5_COUNTEREXAMPLE.md)
+
+Build the paper with `make paper`. Its finite algebraic fixture can be replayed
+exactly:
 
 ```shell
 uv run pytest -q
@@ -19,7 +24,7 @@ uv run python -m dgk_a5 --verify artifacts/dgk-a5-exact-fixture.json
 The generated JSON checks rational ping-pong margins, the symmetric-power
 homomorphism, invariant form, `5+1` central spectrum, scalar simultaneous
 centralizer, and full matrix-algebra rank.  It deliberately does not claim to
-machine-check the convex-geometric and Poincare-duality arguments in the proof
+machine-check the convex-geometric and Poincaré-duality arguments in the proof
 note.  Verification recomputes all derived matrices and inequalities from the
 JSON seed data and rejects altered or out-of-scope inputs.
 
@@ -48,7 +53,7 @@ counterexample until all four layers have exact or interval-certified checks.
 
 ## Sources
 
-- Jeffrey Danciger, Francois Gueritaud, and Fanny Kassel, *Convex cocompact
+- Jeffrey Danciger, François Guéritaud, and Fanny Kassel, *Convex cocompact
   actions in real projective geometry*, <https://arxiv.org/abs/1704.08711>
 - Jeffrey Danciger, *Ideal triangulations and geometric transitions*,
   <https://arxiv.org/abs/1305.5276>

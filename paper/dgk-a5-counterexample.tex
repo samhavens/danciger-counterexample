@@ -1,0 +1,539 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={A Negative Answer to Question A.5 of Danciger--Guéritaud--Kassel},
+  pdfauthor={Sam Havens},
+  pdfsubject={Convex cocompact representations in real projective geometry},
+  pdfkeywords={convex cocompactness, projective geometry, representation variety}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\NCC}{\mathrm{NCC}}
+\newcommand{\CC}{\mathrm{CC}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+
+\setlist{itemsep=0.2em,topsep=0.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small A negative answer to DGK Question A.5}
+\fancyhead[R]{\small S. Havens}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\title{\bfseries A Negative Answer to Question A.5\\
+  of Danciger--Gu\'eritaud--Kassel}
+\author{Sam Havens}
+\date{Working note -- July 22, 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Danciger, Gu\'eritaud, and Kassel ask whether the interior of the faithful
+naively convex cocompact locus in a projective representation variety consists
+of convex cocompact representations.  We give a negative answer.  For a closed
+surface group $\Pi$, the group $\Pi\times\Z$ has a convex cocompact realization
+in $\PGL_6(\R)$, but the representation
+\[
+  (g,z^n)\longmapsto
+  \left[\diag\!\left(\Sym^4(j(g)),q^n\right)\right],
+  \qquad q>1,
+\]
+where $j$ is uniform Fuchsian, has a full neighborhood consisting of faithful
+naively convex cocompact representations which are not convex cocompact.  The
+openness comes from projective centrality, a persistent $5+1$ spectral
+splitting, and the scalar commutant of the principal five-dimensional
+Fuchsian representation.  Non-convex-cocompactness follows because radial
+scaling forces every invariant domain to be a cone; compactness would then
+make a surface group divide a four-dimensional properly convex domain,
+contradicting Poincar\'e duality dimension.
+\end{abstract}
+
+\noindent\textbf{Keywords.}
+Real projective geometry; convex cocompactness; representation variety;
+Hitchin representation; Poincar\'e duality group.
+
+\section{Introduction}
+
+Let $V$ be a finite-dimensional real vector space.  Danciger,
+Gu\'eritaud, and Kassel distinguish two notions for an infinite discrete
+subgroup of $\PGL(V)$ preserving a properly convex open set
+$\Omega\subset\PP(V)$ \cite{DGK}.
+
+The subgroup is \emph{naively convex cocompact} if it acts cocompactly on
+some nonempty closed convex subset of $\Omega$.  It is \emph{convex
+cocompact} if it acts cocompactly on the convex hull in $\Omega$ of its full
+orbital limit set.  Convex cocompactness is open in representation varieties,
+whereas naive convex cocompactness is not open in general.
+
+Appendix~A of \cite{DGK} fixes a subgroup $\Gamma<\PGL(V)$ which is already
+convex cocompact and asks:
+
+\begin{quote}
+In $\Hom(\Gamma,\PGL(V))$, does the interior of the set of faithful naively
+convex cocompact representations consist of convex cocompact
+representations? \hfill[\cite{DGK}, Question A.5]
+\end{quote}
+
+We construct an open set showing that the answer is no.  The standing premise
+is important.  The easier group $F_2\times\Z$ supplies naively convex
+cocompact but non-convex-cocompact examples, but its standard cone
+representation is not the already-convex-cocompact starting subgroup required
+by the question.  The closed-surface construction below supplies that missing
+starting realization.
+
+Write $\NCC(\Gamma,V)$ and $\CC(\Gamma,V)$ for the faithful naively convex
+cocompact and convex cocompact loci in $\Hom(\Gamma,\PGL(V))$.
+
+\begin{theorem}\label{thm:main}
+There are a convex cocompact subgroup $\Gamma_0<\PGL_6(\R)$, a faithful
+representation
+\[
+  \rho_*:\Gamma_0\longrightarrow\PGL_6(\R),
+\]
+and an open neighborhood $U$ of $\rho_*$ such that
+\[
+  U\subset \NCC(\Gamma_0,\R^6)\setminus\CC(\Gamma_0,\R^6).
+\]
+In particular, the answer to Question A.5 of \cite{DGK} is negative.
+\end{theorem}
+
+The binary-quartic representation appearing here is classical.  Its invariant
+four-dimensional convex domains have recently been studied in detail by
+Blayac and Marquis \cite{BM}.  The point of the present construction is the
+combination with a central radial element and the local centralizer argument,
+which turns a single bad representation into a full open set.
+
+\section{An eligible group in the same projective space}
+
+Let $S$ be a closed oriented hyperbolic surface, let
+\[
+  \Pi=\pi_1(S),
+  \qquad G=\Pi\times\langle z\rangle,
+  \qquad \langle z\rangle\cong\Z,
+\]
+and fix $q>1$.  Let $j:\Pi\to\PSL_2(\R)$ be a uniform Fuchsian
+representation.
+
+\begin{proposition}\label{prop:eligible}
+The abstract group $G$ has a faithful convex cocompact realization
+$\Gamma_0<\PGL_6(\R)$.
+\end{proposition}
+
+\begin{proof}
+Consider first
+\[
+  \eta(g,z^n)
+  =\left[\diag\!\left(\Sym^2(j(g)),q^n\right)\right]
+  \in\PGL_4(\R).
+\]
+The image preserves the projective cone whose base is the Klein model of
+$\mathbb H^2\subset\PP(\Sym^2\R^2)$ and whose tip is the last coordinate.
+Because $j(\Pi)$ is uniform, the quotient of this cone is compact; topologically
+it is $S\times S^1$.  This is the cocompact case of
+\cite[Example~4.6]{DGK}.
+
+Let $\widehat{\eta(G)}<\SL^{\pm}_4(\R)$ be the cone-preserving lift.  Extend it
+trivially on an additional copy of $\R^2$.  By
+\cite[Theorem~1.16(E)]{DGK}, its projective image in $\PGL_6(\R)$ is convex
+cocompact.  The extension remains faithful: if a block matrix acting as the
+identity on the added $\R^2$ is projectively scalar, that scalar is $1$, and
+faithfulness of $\eta$ finishes the argument.  Denote the resulting image by
+$\Gamma_0$ and fix the marking $G\cong\Gamma_0$.
+\end{proof}
+
+Thus the group used below satisfies the standing assumption of the appendix
+of \cite{DGK} in the same group $\PGL_6(\R)$.
+
+\section{The bad marked representation}
+
+Put
+\[
+  E=\Sym^4(\R^2),\qquad \dim E=5,
+  \qquad V=E\oplus L,\qquad \dim L=1.
+\]
+Since the degree is even, $\Sym^4$ descends from $\SL_2(\R)$ to
+$\PSL_2(\R)$.  Define
+\begin{equation}\label{eq:rho-star}
+  \rho_*(g,z^n)
+  =\left[\diag\!\left(A_*(g),q^n\right)\right],
+  \qquad
+  A_*:=\Sym^4\circ j:\Pi\longrightarrow\SL(E).
+\end{equation}
+Via the marking in Proposition~\ref{prop:eligible}, this is a representation
+of the fixed subgroup $\Gamma_0$ into the same $\PGL(V)\cong\PGL_6(\R)$.
+
+The representation $A_*$ is the five-dimensional Fuchsian point of the
+Hitchin component.  It is faithful because $\Sym^4:\PSL_2(\R)\to\SL_5(\R)$
+is faithful, and it is absolutely irreducible because $j(\Pi)$ is Zariski
+dense and the complexified fourth symmetric power is irreducible.  It is
+strongly convex cocompact by \cite[Proposition~1.7(1)]{DGK}.  In particular,
+it preserves a properly convex open set $\Omega_E\subset\PP(E)$ and acts
+cocompactly on a nonempty closed convex subset $K_E\subset\Omega_E$.
+
+\subsection{Naive convex cocompactness}
+
+Choose one of the two proper open cones $C_E\subset E$ over $\Omega_E$.
+We claim that $A_*(\Pi)$ preserves it.  Here is an explicit check of the only
+possible sign issue.  For each element of a finite surface
+generating set, $A_*(g)$ has a unique eigenvalue of maximal modulus, and this
+eigenvalue is positive.  If $A_*(g)$ interchanged $C_E$ and $-C_E$, then
+$-A_*(g)$ would preserve $C_E$.  Perron--Frobenius for a proper cone would
+force the spectral radius to be a positive eigenvalue of $-A_*(g)$, whereas
+its unique eigenvalue of maximal modulus is negative.  This is impossible.
+
+Choose $0\ne\ell\in L$ and set
+\begin{equation}\label{eq:joined-domain}
+  \Omega=\PP\bigl(C_E+\R_{>0}\ell\bigr)\subset\PP(E\oplus L).
+\end{equation}
+This is a properly convex open set invariant under $\rho_*(G)$.  Radial
+projection is the continuous equivariant map
+\[
+  p:\Omega\longrightarrow\Omega_E,
+  \qquad [e+t\ell]\longmapsto[e].
+\]
+Let
+\[
+  \widehat K_E=\{e\in C_E:[e]\in K_E\}.
+\]
+Then
+\[
+  p^{-1}(K_E)=\PP\bigl(\widehat K_E+\R_{>0}\ell\bigr).
+\]
+Projective convexity of $K_E$ makes $\widehat K_E$ a convex cone, and
+continuity of $p$ makes the inverse image relatively closed in $\Omega$.
+
+Its quotient is compact.  Indeed, choose a compact set $D\subset K_E$ whose
+$\Pi$-translates cover $K_E$, and choose a linear functional
+$\varphi\in\operatorname{int}(C_E^*)$.  Each point of $D$ has a unique lift
+$e\in C_E$ satisfying $\varphi(e)=1$, and these normalized lifts form a
+compact set.  After moving the base of $[e+t\ell]$ into $D$ and normalizing
+$e$, a power of $z$ puts the remaining coordinate in
+\[
+  1\le t\le q.
+\]
+Thus a compact subset of $p^{-1}(K_E)$ meets every $G$-orbit.
+
+Finally, $\rho_*$ is faithful and discrete.  Projection to $\PGL(E)$ first
+detects $g\in\Pi$, and the discrete radial powers $q^n$ then detect $n$.
+Consequently $\rho_*$ is naively convex cocompact.
+
+\subsection{A radial cone lemma}
+
+The obstruction to convex cocompactness is the following dimension-independent
+form of the argument in \cite[Example~4.6]{DGK}.
+
+\begin{lemma}\label{lem:radial-cone}
+Let $E$ be a real vector space, let $L=\R\ell$, and let
+\[
+  T=[\diag(\id_E,q)]\in\PGL(E\oplus L),\qquad q>1.
+\]
+If a properly convex open set $\Omega'\subset\PP(E\oplus L)$ is
+$T$-invariant, then $\Omega'$ is a projective cone
+\[
+  \Omega'=B*\PP(L)
+\]
+with properly convex open base $B\subset\PP(E)$.  Moreover, for every group
+containing $T$ and preserving $\Omega'$, the full orbital limit set contains
+$B\cup\{\PP(L)\}$, and hence its convex core in $\Omega'$ is all of
+$\Omega'$.
+\end{lemma}
+
+\begin{proof}
+Neither the fixed hyperplane $\PP(E)$ nor the fixed tip $\PP(L)$ meets
+$\Omega'$.  Otherwise the infinite discrete cyclic group generated by $T$
+would have an infinite point stabilizer in a properly discontinuous action on
+$\Omega'$.
+
+For $x=[e+t\ell]\in\Omega'$, both coordinates are therefore nonzero.  The
+two limits of $T^n x$ as $n\to\pm\infty$ are $[e]\in\PP(E)$ and
+$\PP(L)$.  Convexity between consecutive orbit points fills the full open
+projective segment between these endpoints.  Hence $\Omega'$ is a union of
+complete radial segments with common tip.  Their base endpoints form a
+properly convex open set $B\subset\PP(E)$, and
+$\Omega'=B*\PP(L)$.
+
+As $x$ ranges over $\Omega'$, its base endpoint ranges over all of $B$.
+Powers of $T$ show that every such endpoint and the tip belong to the full
+orbital limit set.  The convex hull of $B$ and the tip, intersected with
+$\Omega'$, is $\Omega'$ itself.
+\end{proof}
+
+\begin{proposition}\label{prop:not-cc-base}
+The representation $\rho_*$ is not convex cocompact.
+\end{proposition}
+
+\begin{proof}
+Suppose $\rho_*(G)$ acted convex cocompactly on an invariant properly convex
+open set $\Omega'$.  By Lemma~\ref{lem:radial-cone}, its convex core would be
+all of $\Omega'$, so $G\backslash\Omega'$ would be compact.  Radial
+projection is $G$-equivariant, with the central factor acting trivially on the
+base, and therefore gives a continuous surjection
+\[
+  G\backslash\Omega'\longrightarrow A_*(\Pi)\backslash B.
+\]
+Thus $A_*(\Pi)\backslash B$ would be compact.
+
+The properly convex open set $B\subset\PP(E)\cong\mathbb{RP}^4$ is
+contractible and four-dimensional.  The faithful discrete action of the
+torsion-free group $\Pi$ is free, so $\Pi\backslash B$ would be a closed
+aspherical four-manifold.  Its fundamental group would be a Poincar\'e duality
+group of dimension $4$.  But a closed surface group is a Poincar\'e duality
+group of dimension $2$, and the dimension of a Poincar\'e duality group is
+unique \cite[Chapter~VIII, Section~10]{Brown}.  This contradiction proves the
+claim.
+\end{proof}
+
+\section{Why the phenomenon is open}
+
+We now work in the full representation variety
+$\Hom(G,\PGL(V))$, not in a block-diagonal subspace.
+
+\begin{proposition}\label{prop:open}
+There is a neighborhood $U$ of $\rho_*$ such that every $\rho\in U$ is
+faithful, naively convex cocompact, and not convex cocompact.
+\end{proposition}
+
+\begin{proof}
+Fix a finite symmetric generating set $\mathcal S$ for $\Pi$.  For $\rho$
+sufficiently close to $\rho_*$, choose local lifts
+\[
+  G_s\in\GL_6(\R)\quad(s\in\mathcal S),
+  \qquad Z\in\GL_6(\R)
+\]
+of $\rho(s)$ and $\rho(z)$.  Since $z$ is central in $G$, projective
+commutation gives
+\begin{equation}\label{eq:projective-commutation}
+  G_sZG_s^{-1}=c_sZ
+\end{equation}
+for some $c_s\in\R^*$.  Taking determinants yields $c_s^6=1$.  Thus
+$c_s\in\{\pm1\}$, and proximity to the base point forces $c_s=1$.  The
+chosen lifts actually commute.
+
+The separated $5+1$ spectrum of $\diag(\id_E,q)$ persists.  It gives a
+continuous invariant splitting
+\begin{equation}\label{eq:splitting}
+  V=E_\rho\oplus L_\rho,
+  \qquad \dim E_\rho=5,\qquad \dim L_\rho=1.
+\end{equation}
+Every $G_s$ preserves this splitting because it commutes with $Z$.
+
+Use the spectral projections to identify $E_\rho$ locally with $E$, and
+consider
+\[
+  \Phi_\rho:\End(E)\longrightarrow
+  \bigoplus_{s\in\mathcal S}\End(E),
+  \qquad
+  X\longmapsto\bigl([X,G_s|_{E_\rho}]\bigr)_{s\in\mathcal S}.
+\]
+Absolute irreducibility of $A_*$ gives
+$\ker\Phi_{\rho_*}=\R\id_E$, so $\rank\Phi_{\rho_*}=24$.  Rank at least
+$24$ is open, while the identity always lies in the kernel.  Hence every
+nearby joint commutant is again exactly $\R\id$.  Since $Z|_{E_\rho}$ lies
+in that commutant, there are scalars $\alpha,\beta$ with
+\[
+  Z|_{E_\rho}=\alpha\id,
+  \qquad Z|_{L_\rho}=\beta\id,
+  \qquad r:=\frac{\beta}{\alpha}>1.
+\]
+
+Because $\dim E_\rho=5$ is odd, every element of $\PGL(E_\rho)$ has a
+unique determinant-one representative.  These representatives multiply
+exactly.  Normalizing the $E_\rho$ block therefore puts every nearby
+representation in the genuine form
+\begin{equation}\label{eq:normal-form}
+  \rho(g,z^n)
+  =\left[\diag\!\left(A_\rho(g),b_\rho(g)r^n\right)\right],
+\end{equation}
+where
+\[
+  A_\rho:\Pi\longrightarrow\SL(E_\rho)
+  \quad\text{is a homomorphism},
+  \qquad
+  b_\rho:\Pi\longrightarrow\R^*
+  \quad\text{is a character}.
+\]
+
+Shrink the neighborhood once more.  By deformation stability
+\cite[Theorem~1.16(D) and Remark~1.17]{DGK}, $A_\rho$ is faithful,
+discrete, and strongly convex cocompact.  Also $b_\rho(s)>0$ for every
+$s\in\mathcal S$, hence $b_\rho(g)>0$ for every $g\in\Pi$.
+
+It remains to orient the cone lift.  Let $C_\rho$ be one of the two proper
+cones over an $A_\rho(\Pi)$-invariant strongly convex cocompact domain.
+For $s\in\mathcal S$, the unique dominant eigenvalue of $A_\rho(s)$ is
+positive near $\rho_*$; denote its modulus by $\lambda_s$.  If
+$A_\rho(s)C_\rho=-C_\rho$, then $-A_\rho(s)$ preserves $C_\rho$.
+Cone Perron--Frobenius would force $+\lambda_s$ to be an eigenvalue of
+$-A_\rho(s)$, while proximality says that its unique eigenvalue of modulus
+$\lambda_s$ is $-\lambda_s$.  This contradiction shows that all normalized
+generators preserve $C_\rho$.
+
+Choose $0\ne\ell_\rho\in L_\rho$ with the orientation varying continuously
+from $\ell$.  Positivity of $b_\rho$ and $r$ makes
+\[
+  \Omega_\rho
+  =\PP\bigl(C_\rho+\R_{>0}\ell_\rho\bigr)
+\]
+$\rho(G)$-invariant.  The inverse image of a compact-quotient convex core for
+$A_\rho(\Pi)$ is closed and convex.  Normalizing its base lifts with a
+positive dual functional and using powers of $z$ to put the radial coefficient
+in $[1,r]$ gives a compact orbit-covering set exactly as in
+Section~3.1.  Hence $\rho$ is naively convex cocompact.
+
+Projection to $\PGL(E_\rho)$ proves faithfulness and discreteness of the full
+representation: it first forces $g=1$, after which $r^n=1$ forces $n=0$;
+the same identity-isolation argument handles convergent sequences.
+
+Finally, $\rho(z)=[\diag(\id,r)]$.  Lemma~\ref{lem:radial-cone} therefore
+applies to every invariant properly convex domain.  If $\rho$ were convex
+cocompact, radial projection would again make the faithful surface group
+$A_\rho(\Pi)$ divide a four-dimensional properly convex open set.  The same
+$PD_4$ versus $PD_2$ contradiction proves that $\rho$ is not convex
+cocompact.
+\end{proof}
+
+Theorem~\ref{thm:main} follows from Propositions~\ref{prop:eligible} and
+\ref{prop:open}.
+
+\section{An exact rational fixture}
+
+The proof above is geometric and topological.  A checked-in exact certificate
+independently verifies the finite algebraic ingredients at the base point.
+We summarize it here.
+
+In $\SL_2(\mathbb Q)$, set
+\[
+  a=\begin{pmatrix}16&0\\0&1/16\end{pmatrix},
+  \qquad
+  t=\begin{pmatrix}2&1\\1&1\end{pmatrix},
+  \qquad
+  b=tat^{-1}
+   =\begin{pmatrix}511/16&-255/8\\255/16&-127/8\end{pmatrix}.
+\]
+In the affine chart $x=X/Y$ of $\mathbb{RP}^1$, the element $a$ acts by
+$x\mapsto256x$.  The four ping-pong domains are
+\begin{align*}
+  D_a^-&=(-1/10,1/10),
+  &D_a^+&=\mathbb{RP}^1\setminus[-10,10],\\
+  D_b^-&=(8/9,12/11),
+  &D_b^+&=(21/11,19/9).
+\end{align*}
+All inclusions and separations are strict rational inequalities.  Thus
+$\langle a,b\rangle$ is a rank-two Fuchsian Schottky group.  Doubling its
+compact convex core embeds it in a uniform genus-two lattice, so these two
+elements may be used inside a permissible $j(\Pi)$.
+
+In the ordered basis
+\[
+  (X^4,X^3Y,X^2Y^2,XY^3,Y^4)
+\]
+of $\Sym^4(\mathbb Q^2)$, both $\Sym^4(a)$ and $\Sym^4(b)$ preserve
+\[
+  Q=
+  \begin{pmatrix}
+    0&0&0&0&6\\
+    0&0&0&-3/2&0\\
+    0&0&1&0&0\\
+    0&-3/2&0&0&0\\
+    6&0&0&0&0
+  \end{pmatrix},
+\]
+whose signature is $(3,2)$.  Exact linear algebra gives
+\[
+  \End_{\langle\Sym^4(a),\Sym^4(b)\rangle}(\mathbb Q^5)
+  =\mathbb Q\id,
+\]
+and the unital algebra generated by the two matrices has dimension $25$.
+After adjoining one line, the central matrix
+\[
+  Z_6=\diag(1,1,1,1,1,2)
+\]
+has the required $5+1$ spectrum and commutes with both block generators.
+
+The canonical JSON certificate records the rational inputs, interval and
+basis conventions, all derived matrices, and every check.  It can be
+regenerated and verified with
+\begin{verbatim}
+uv run python -m dgk_a5 \
+  --output artifacts/dgk-a5-exact-fixture.json
+uv run python -m dgk_a5 \
+  --verify artifacts/dgk-a5-exact-fixture.json
+uv run pytest -q
+\end{verbatim}
+The verifier recomputes the certificate from its seed data and includes
+tampering tests.  It does not formalize the convex-geometric, deformation,
+or Poincar\'e-duality arguments in Sections~2--4.
+
+\section{Status and acknowledgments}
+
+A targeted exact-phrase search and review of the citing literature through
+July 22, 2026 found no posted resolution of Question A.5.  This is negative
+bibliographic evidence, not a guarantee of novelty.
+
+This note emerged from a computationally assisted search.  OpenAI Codex was
+used to explore candidate conjectures, implement exact verification, and
+subject the argument to multiple independent adversarial reviews.  All
+mathematical claims remain the responsibility of the author.
+
+\begin{thebibliography}{9}
+
+\bibitem{BM}
+P.-L. Blayac and L. Marquis,
+\newblock On $4$-dimensional convex projective domains invariant by a lattice
+  of $\SL_2(\R)$,
+\newblock arXiv:2607.07150, 2026.
+\newblock \url{https://arxiv.org/abs/2607.07150}.
+
+\bibitem{Brown}
+K. S. Brown,
+\newblock \emph{Cohomology of Groups},
+\newblock Graduate Texts in Mathematics, vol.~87, Springer-Verlag, New York,
+  1982.
+\newblock \url{https://doi.org/10.1007/978-1-4684-9327-6}.
+
+\bibitem{DGK}
+J. Danciger, F. Gu\'eritaud, and F. Kassel,
+\newblock Convex cocompact actions in real projective geometry,
+\newblock \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} (4) \textbf{57} (2024),
+  no.~6, 1753--1843.
+\newblock \url{https://doi.org/10.24033/asens.2598}.
+
+\end{thebibliography}
+
+\end{document}
