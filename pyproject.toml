@@ -1,7 +1,7 @@
 [project]
 name = "danciger-counterexample"
 version = "0.1.0"
-description = "Exact-first census search for fixed-mass AdS tachyon flexibility"
+description = "Exact-first search for geometric counterexamples familiar to Jeffrey Danciger"
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "numpy>=2.0",

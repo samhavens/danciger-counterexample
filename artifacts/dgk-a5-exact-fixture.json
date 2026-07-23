@@ -1,0 +1,336 @@
+{
+  "checks": {
+    "central_generator_commutes": true,
+    "central_spectrum_5_plus_1": true,
+    "declared_conventions_supported": true,
+    "determinants_one": true,
+    "generated_algebra_is_full": true,
+    "invariant_form_nondegenerate_signature_3_2": true,
+    "invariant_form_preserved": true,
+    "ping_pong_certificate_strict": true,
+    "simultaneous_centralizer_scalar": true,
+    "symmetric_power_homomorphism": true
+  },
+  "claim": "Exact algebraic fixture for the proposed negative answer to DGK Question A.5",
+  "construction": {
+    "central_scale": "2",
+    "dimensions": {
+      "E": 5,
+      "L": 1,
+      "V": 6
+    },
+    "symmetric_power_degree": 4
+  },
+  "derived_outputs": {
+    "a5": [
+      [
+        "65536",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "256",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1/256",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1/65536"
+      ]
+    ],
+    "b2": [
+      [
+        "511/16",
+        "-255/8"
+      ],
+      [
+        "255/16",
+        "-127/8"
+      ]
+    ],
+    "b5": [
+      [
+        "68184176641/65536",
+        "-34025371905/32768",
+        "16979393025/16384",
+        "-8473082625/8192",
+        "4228250625/4096"
+      ],
+      [
+        "34025371905/16384",
+        "-16971037153/8192",
+        "8464743105/4096",
+        "-4222008225/2048",
+        "2105834625/1024"
+      ],
+      [
+        "50938179075/32768",
+        "-25394229315/16384",
+        "12659790467/8192",
+        "-6311285955/4096",
+        "3146364675/2048"
+      ],
+      [
+        "8473082625/16384",
+        "-4222008225/8192",
+        "2103761985/4096",
+        "-1048272097/2048",
+        "522337665/1024"
+      ],
+      [
+        "4228250625/65536",
+        "-2105834625/32768",
+        "1048788225/16384",
+        "-522337665/8192",
+        "260144641/4096"
+      ]
+    ],
+    "central_generator_z6": [
+      [
+        "1",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "2"
+      ]
+    ],
+    "centralizer_basis": [
+      [
+        [
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    ],
+    "ping_pong_intervals": {
+      "a_attracting_excluded": [
+        "-10",
+        "10"
+      ],
+      "a_repelling": [
+        "-1/10",
+        "1/10"
+      ],
+      "b_attracting": [
+        "21/11",
+        "19/9"
+      ],
+      "b_repelling": [
+        "8/9",
+        "12/11"
+      ],
+      "conjugator_infinity_image": "2",
+      "conjugator_pole": "-1"
+    }
+  },
+  "exact_inputs": {
+    "a2": [
+      [
+        "16",
+        "0"
+      ],
+      [
+        "0",
+        "1/16"
+      ]
+    ],
+    "central_line": {
+      "dimension": 1,
+      "scale": "2"
+    },
+    "conjugation_rule": "b2 = conjugator * a2 * conjugator^-1",
+    "conjugator": [
+      [
+        "2",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "invariant_form": [
+      [
+        "0",
+        "0",
+        "0",
+        "0",
+        "6"
+      ],
+      [
+        "0",
+        "0",
+        "0",
+        "-3/2",
+        "0"
+      ],
+      [
+        "0",
+        "0",
+        "1",
+        "0",
+        "0"
+      ],
+      [
+        "0",
+        "-3/2",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "6",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "ping_pong": {
+      "a_attracting": {
+        "excluded_endpoints": [
+          "-10",
+          "10"
+        ],
+        "kind": "complement_of_closed_interval_in_RP1"
+      },
+      "a_repelling": {
+        "endpoints": [
+          "-1/10",
+          "1/10"
+        ],
+        "kind": "open_interval"
+      }
+    },
+    "projective_action": "x=X/Y; [[a,b],[c,d]] sends x to (a*x+b)/(c*x+d)",
+    "rational_encoding": "reduced p/q strings; matrices are row-major",
+    "symmetric_power": {
+      "action": "matrix columns are images of ordered basis vectors",
+      "degree": 4,
+      "ordered_basis": [
+        "X^4",
+        "X^3*Y",
+        "X^2*Y^2",
+        "X*Y^3",
+        "Y^4"
+      ]
+    }
+  },
+  "exact_results": {
+    "central_charpoly": "(lambda - 2)*(lambda - 1)**5",
+    "centralizer_dimension": 1,
+    "generated_algebra_rank": 25,
+    "invariant_form_signature": {
+      "negative": 2,
+      "positive": 3,
+      "zero": 0
+    },
+    "ping_pong_margins": {
+      "a_backward_lower": "39/640",
+      "a_backward_upper": "39/640",
+      "a_forward_lower": "78/5",
+      "a_forward_upper": "78/5",
+      "four_domains_disjoint": "71/90"
+    }
+  },
+  "references": {
+    "primary_source": "https://arxiv.org/pdf/1704.08711",
+    "proof_note": "docs/DGK_A5_COUNTEREXAMPLE.md",
+    "verification_contract": "docs/DGK_A5_VERIFICATION.md"
+  },
+  "schema_version": 1,
+  "scope": "These exact checks certify the rational matrix and Schottky ingredients. The open-neighborhood and convex-geometric arguments are proved separately."
+}

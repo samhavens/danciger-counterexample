@@ -12,53 +12,79 @@ from collections.abc import Sequence
 import sympy as sp
 
 
-def symmetric_square(matrix: sp.Matrix) -> sp.Matrix:
-    """Return the symmetric-square representation of a 2 by 2 matrix.
+def symmetric_power(matrix: sp.Matrix, degree: int) -> sp.Matrix:
+    """Return a symmetric-power representation of a 2 by 2 matrix.
 
-    The basis is ``(x^2, xy, y^2)``.  This convention makes the construction a
-    literal homomorphism rather than an antihomomorphism.
+    The ordered basis is ``e1^degree, e1^(degree-1)e2, ..., e2^degree``.
+    This convention makes the construction a literal homomorphism rather than
+    an antihomomorphism.
     """
 
     if matrix.shape != (2, 2):
-        raise ValueError("symmetric_square expects a 2 by 2 matrix")
+        raise ValueError("symmetric_power expects a 2 by 2 matrix")
+    if degree < 0:
+        raise ValueError("degree must be nonnegative")
     a, b, c, d = matrix[0, 0], matrix[0, 1], matrix[1, 0], matrix[1, 1]
-    return sp.Matrix(
-        [
-            [a * a, a * b, b * b],
-            [2 * a * c, a * d + b * c, 2 * b * d],
-            [c * c, c * d, d * d],
-        ]
-    )
+    result = sp.zeros(degree + 1)
+    for column in range(degree + 1):
+        e1_power = degree - column
+        e2_power = column
+        for from_first in range(e1_power + 1):
+            for from_second in range(e2_power + 1):
+                row = from_first + from_second
+                result[row, column] += (
+                    sp.binomial(e1_power, from_first)
+                    * sp.binomial(e2_power, from_second)
+                    * a ** (e1_power - from_first)
+                    * c**from_first
+                    * b ** (e2_power - from_second)
+                    * d**from_second
+                )
+    return result
+
+
+def symmetric_square(matrix: sp.Matrix) -> sp.Matrix:
+    """Return the symmetric-square representation of a 2 by 2 matrix."""
+
+    return symmetric_power(matrix, 2)
 
 
 def explicit_witness() -> dict[str, sp.Matrix]:
     """Return the exact matrices defining the base representation.
 
-    On the projective line, ``a2`` acts by ``x -> 256*x``.  The matrix ``b2``
-    is its conjugate by ``t(x)=(2*x+1)/(x+1)``.  Their symmetric squares act on
-    a Lorentzian 3-space.  The 4-dimensional representation adds a fixed line,
-    while ``z4`` dilates that line by 2.
+    On the projective line, ``a2`` acts by ``x -> 256*x``. The matrix ``b2`` is
+    its conjugate by ``t(x)=(2*x+1)/(x+1)``. Their symmetric fourth powers form
+    a concrete scalar-commutant fixture in dimension 5. The 6-dimensional
+    representation adds a fixed line, while ``z6`` dilates that line by 2.
     """
 
     a2 = sp.diag(sp.Integer(16), sp.Rational(1, 16))
     conjugator = sp.Matrix([[2, 1], [1, 1]])
     b2 = conjugator * a2 * conjugator.inv()
-    a3 = symmetric_square(a2)
-    b3 = symmetric_square(b2)
-    lorentz_form = sp.Matrix([[0, 0, -2], [0, 1, 0], [-2, 0, 0]])
-    a4 = sp.diag(a3, sp.Integer(1))
-    b4 = sp.diag(b3, sp.Integer(1))
-    z4 = sp.diag(1, 1, 1, 2)
+    a5 = symmetric_power(a2, 4)
+    b5 = symmetric_power(b2, 4)
+    invariant_form = sp.Matrix(
+        [
+            [0, 0, 0, 0, 6],
+            [0, 0, 0, sp.Rational(-3, 2), 0],
+            [0, 0, 1, 0, 0],
+            [0, sp.Rational(-3, 2), 0, 0, 0],
+            [6, 0, 0, 0, 0],
+        ]
+    )
+    a6 = sp.diag(a5, sp.Integer(1))
+    b6 = sp.diag(b5, sp.Integer(1))
+    z6 = sp.diag(1, 1, 1, 1, 1, 2)
     return {
         "a2": a2,
         "b2": b2,
         "conjugator": conjugator,
-        "a3": a3,
-        "b3": b3,
-        "lorentz_form": lorentz_form,
-        "a4": a4,
-        "b4": b4,
-        "z4": z4,
+        "a5": a5,
+        "b5": b5,
+        "invariant_form": invariant_form,
+        "a6": a6,
+        "b6": b6,
+        "z6": z6,
     }
 
 
@@ -80,7 +106,14 @@ def centralizer_basis(generators: Sequence[sp.Matrix]) -> list[sp.Matrix]:
     ]
     equations = sp.Matrix.vstack(*commutator_blocks)
     vectors = equations.nullspace()
-    matrices = [sp.Matrix(n, n, vector) for vector in vectors]
+    matrices = [
+        sp.Matrix(
+            n,
+            n,
+            lambda row, column, coordinates=vector: coordinates[row + n * column],
+        )
+        for vector in vectors
+    ]
     if len(matrices) == 1 and matrices[0] == matrices[0][0, 0] * identity:
         return [identity]
     return matrices
@@ -96,21 +129,42 @@ def algebra_rank(generators: Sequence[sp.Matrix]) -> int:
         raise ValueError("all generators must be square matrices of the same size")
 
     target = n * n
-    words = [sp.eye(n)]
-    frontier = [sp.eye(n)]
-    letters = [*generators, *(generator.inv() for generator in generators)]
-    current_rank = 1
-    for _ in range(target):
-        frontier = [word * letter for word in frontier for letter in letters]
-        words.extend(frontier)
-        columns = [word.reshape(target, 1) for word in words]
-        new_rank = sp.Matrix.hstack(*columns).rank()
-        if new_rank == target:
+    for diagonal in generators:
+        if not diagonal.is_diagonal():
+            continue
+        eigenvalues = list(diagonal.diagonal())
+        if len(set(eigenvalues)) != n:
+            continue
+        for dense in generators:
+            if dense is diagonal or any(entry == 0 for entry in dense):
+                continue
+            # Lagrange polynomials in ``diagonal`` give every diagonal matrix
+            # unit P_i. Then P_i * dense * P_j is its nonzero (i,j) entry
+            # times E_ij, so the generated algebra is the full matrix algebra.
             return target
-        if new_rank == current_rank:
-            return new_rank
-        current_rank = new_rank
-    return current_rank
+
+    identity = sp.eye(n)
+    basis = [identity]
+    basis_columns = identity.reshape(target, 1)
+    queue = [identity]
+
+    # Closing a vector-space basis under right multiplication by the generators
+    # computes the unital generated algebra without enumerating exponentially
+    # many duplicate words.
+    while queue:
+        word = queue.pop(0)
+        for generator in generators:
+            candidate = word * generator
+            candidate_column = candidate.reshape(target, 1)
+            augmented = basis_columns.row_join(candidate_column)
+            if augmented.rank() == len(basis):
+                continue
+            basis.append(candidate)
+            basis_columns = augmented
+            if len(basis) == target:
+                return target
+            queue.append(candidate)
+    return len(basis)
 
 
 def ping_pong_certificate() -> dict[str, sp.Rational]:
